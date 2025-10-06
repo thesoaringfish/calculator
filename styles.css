@@ -1,0 +1,54 @@
+/* --- Reset / base --- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  background: #0f172a; /* slate-900 */
+  display: grid;
+  place-items: center;
+  color: #e5e7eb; /* gray-200 */
+}
+
+/* --- App shell --- */
+.calc {
+  width: min(92vw, 380px);
+  background: linear-gradient(180deg, #111827, #0b1224);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.06);
+}
+
+.screen {
+  min-height: 120px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 6px;
+  align-content: end;
+  word-break: break-all;
+  background: radial-gradient(120% 100% at 10% 0%, rgba(255,255,255,.06), transparent 60%);
+}
+
+.history { color: #9ca3af; font-size: 0.9rem; min-height: 1.2em; }
+.output  { font-weight: 600; font-size: clamp(1.8rem, 4vw + 1.2rem, 3rem); line-height: 1.1; text-align: right; }
+
+/* --- Grid of keys --- */
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 16px; }
+button.key {
+  height: 56px; border: none; border-radius: 14px; font-size: 1.1rem; font-weight: 600;
+  cursor: pointer; transition: transform .04s ease, filter .2s ease; user-select: none;
+  color: #e5e7eb; background: #1f2937; /* gray-800 */
+  box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+}
+button.key:active { transform: translateY(1px) scale(.99); }
+button.key:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+
+.key.op { background: #334155; }
+.key.util { background: #374151; color: #cbd5e1; }
+.key.equals { background: #2563eb; color: white; }
+.key.wide { grid-column: span 2; }
+
+/* Footer hint */
+.hint { text-align: center; color: #9ca3af; font-size: .85rem; padding: 4px 0 14px; }
+kbd { background: #0b1224; border: 1px solid rgba(255,255,255,.1); padding: 2px 6px; border-radius: 6px; font-size: .85em; }
